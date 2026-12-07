@@ -1,0 +1,102 @@
+# ==========================================
+# OneStopSolution - Security and Privacy
+# ==========================================
+
+# Local application data and user accounts
+data/
+accounts.properties
+
+# Environment variables
+.env
+.env.*
+*.env
+!.env.example
+
+# Sensitive configuration
+*.properties
+!*.example.properties
+secrets/
+credentials/
+credentials.json
+secrets.json
+config.local.*
+application-local.*
+application-prod.*
+*.secret
+*.secrets
+
+# Private keys and certificates
+*.key
+*.pem
+*.pfx
+*.p12
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+
+# Java compiled files
+*.class
+*.jar
+*.war
+*.ear
+
+# Build directories
+target/
+build/
+out/
+bin/
+dist/
+.gradle/
+.mvn-cache/
+
+# Databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.dump
+*.bak
+*.backup
+backups/
+
+# Documents and screenshots pending review
+screenshots/
+*.pdf
+COURSE_DEMO_RESULTS.txt
+TEST_RESULTS.txt
+
+# Exported information
+*.csv
+*.xlsx
+*.xls
+exports/
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+
+# Archives
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+# IDE settings
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.iml
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Security scan reports
+gitleaks-report.json
+trufflehog-report.json
