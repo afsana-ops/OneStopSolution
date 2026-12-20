@@ -1,3 +1,4 @@
+// CampusAssist - Core Java Application
 package campusassist;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
