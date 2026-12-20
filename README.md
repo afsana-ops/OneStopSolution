@@ -1,8 +1,57 @@
 # CampusAssist 3.0 — Professional UI/UX Edition
 BUBT Department of CSE | Standalone Core Java + Swing helpdesk, JDK 17+ target, no dependencies.
 
+
 ## Launch
-Extract the full ZIP to a writable folder. Install JDK 17 or 21, then double-click Run.bat (Windows) or run `./run.sh` (Linux/macOS). Alternatively `java -jar CampusAssist.jar`. Build.bat or build.sh rebuilds the executable. Test.bat or test.sh runs the included automated checks (GUI tests require a graphical desktop; proposal test waits for a scheduled backup). An optional command-line argument specifies a data directory.
+
+CampusAssist 3.0 is a standalone, cross-platform Java
+application with no external dependencies.
+
+### Prerequisites
+
+- JDK 17 or JDK 21
+- Graphical desktop environment
+- Writable project directory
+
+Open a terminal in the project root directory.
+
+### Build the Application
+
+```bash
+java Build.java
+```
+
+This compiles the source code and generates CampusAssist.jar.
+
+### Run the Application
+
+```bash
+java Launcher.java
+```
+
+Alternatively:
+
+```bash
+java -jar CampusAssist.jar
+```
+
+To specify a custom data directory:
+
+```bash
+java Launcher.java "custom-data"
+```
+
+### Run Automated Tests
+
+```bash
+java TestRunner.java
+```
+
+GUI tests require a graphical desktop environment.
+The proposal test waits for a scheduled backup.
+
+The build, launch and test utilities are implemented entirely
+in Java and do not require Batch or Shell scripts.
 
 ## First-run accounts
 | Username | Password | Role |
@@ -27,15 +76,39 @@ Use Change password after signing in; changed passwords persist. Demo accounts a
 
 ## Data & compatibility
 Local data folder contains tickets.dat, tickets-backup.dat (latest scheduled backup every 30 seconds), accounts.properties (salted PBKDF2 hashes), and campusassist.lock. The monitor runs every 10 seconds. Keep backups of the whole data directory separately. Close the old version and copy its data directory into this version if migrating; retain the old copy. Existing serialized Ticket fields retain serialVersionUID 1; old tickets have no new history/rating until updated. Native Windows and JDK 17 runtime are not independently tested; compiled under OpenJDK 21 using --release 17. GUI tests use Linux virtual displays. Fixed local departments, no network/multi-user server, no encryption of ticket contents or protection against an OS user with write access to the data folder. Use synthetic demo data only.
+The Java-based build, launcher and test utilities replace
+the original Batch and Shell scripts. Previous regression
+test results apply to the application before this utility
+conversion. The new utilities require separate verification.
 
 ## Sources
 Main.java: UI and entry point. Model.java: OOP, role hierarchy, ticket, repositories, annotation. Helpdesk.java: validation, business logic, synchronization, file persistence and background tasks. Accounts.java: local account persistence and salted password verification. CourseDemo.java: supplementary constructs. SelfTest, ProposalTest, GuiTest, LifecycleGuiTest, UpgradeTest and UpgradeGuiTest: executable tests. SYLLABUS.md maps topics. GUIDEBOOK.pdf contains the updated user and technical guide. TEST_RESULTS.txt contains actual final-run output.
 
+Build.java: Cross-platform Java compilation and JAR packaging.
+Launcher.java: Platform-independent application execution
+with optional data-directory arguments.
+TestRunner.java: Sequential execution of all seven existing
+automated test programs with failure detection.
+
 ## Version 3.0 interface
 The login uses a split branding panel, password visibility toggle, inline login errors, and a separate demo-account help dialog. Narrow initial windows use a single-column login. Dashboard metrics, navigation, ticket table and action buttons use a consistent palette; horizontal strips retain access on small displays. The original service and account logic and storage format are unchanged. The included screenshots were captured from the running application on Linux. All 142 previous regression checks were rerun successfully on OpenJDK 21 with Java 17 compilation target. Native Windows and Java 17 execution were not tested. The login does not include the official university logo, asynchronous loading or automatic resize-based switching of the sidebar; it selects its layout when opening the screen. The existing plain Swing dialogs and textual reports remain, styled by the shared theme. See GUIDEBOOK.pdf for the new visual walkthrough and retained technical reference.
 
+
 ## Technology Stack
 
-- Core Java (JDK 17+)
-- Java Swing (GUI)
-- Platform-independent architecture
+| Component | Technology |
+|---|---|
+| Programming Language | Core Java |
+| Java Version | JDK 17+ |
+| User Interface | Java Swing |
+| Architecture | Object-Oriented Programming |
+| Data Persistence | Java Serialization and Properties |
+| Authentication | PBKDF2 Password Hashing |
+| Build System | Java Compiler and JAR Tool |
+| Application Launcher | Cross-platform Java Utility |
+| Automated Testing | Java Test Runner |
+| Platform Support | Windows, Linux and macOS (design target) |
+| External Dependencies | None |
+
+The application source code, build utility, launcher and
+automated test runner are implemented entirely in Java.
