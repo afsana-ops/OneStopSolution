@@ -1,7 +1,12 @@
-# Exclude build, run and test scripts
-*.bat linguist-vendored=true
-*.sh linguist-vendored=true
+# Exclude Windows utility scripts
+Build.bat -linguist-detectable
+Run.bat -linguist-detectable
+Test.bat -linguist-detectable
+
+# Exclude Unix utility scripts
+build.sh -linguist-detectable
+run.sh -linguist-detectable
+test.sh -linguist-detectable
 
 # Include Java source code
-*.java linguist-vendored=false
-*.java linguist-detectable=true
+*.java linguist-detectable
