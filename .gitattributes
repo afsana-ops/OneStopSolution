@@ -1,12 +1,9 @@
-# Exclude Windows utility scripts
-Build.bat -linguist-detectable
-Run.bat -linguist-detectable
-Test.bat -linguist-detectable
+# Automatic text normalization
+* text=auto
 
-# Exclude Unix utility scripts
-build.sh -linguist-detectable
-run.sh -linguist-detectable
-test.sh -linguist-detectable
+# Java source code
+*.java text eol=lf
+*.java linguist-detectable=true
 
-# Include Java source code
-*.java linguist-detectable
+# Project documentation
+*.md text eol=lf
