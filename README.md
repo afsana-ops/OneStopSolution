@@ -33,3 +33,9 @@ Main.java: UI and entry point. Model.java: OOP, role hierarchy, ticket, reposito
 
 ## Version 3.0 interface
 The login uses a split branding panel, password visibility toggle, inline login errors, and a separate demo-account help dialog. Narrow initial windows use a single-column login. Dashboard metrics, navigation, ticket table and action buttons use a consistent palette; horizontal strips retain access on small displays. The original service and account logic and storage format are unchanged. The included screenshots were captured from the running application on Linux. All 142 previous regression checks were rerun successfully on OpenJDK 21 with Java 17 compilation target. Native Windows and Java 17 execution were not tested. The login does not include the official university logo, asynchronous loading or automatic resize-based switching of the sidebar; it selects its layout when opening the screen. The existing plain Swing dialogs and textual reports remain, styled by the shared theme. See GUIDEBOOK.pdf for the new visual walkthrough and retained technical reference.
+
+## Technology Stack
+
+- Core Java (JDK 17+)
+- Java Swing (GUI)
+- Platform-independent architecture
