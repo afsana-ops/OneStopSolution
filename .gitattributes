@@ -1,5 +1,7 @@
-# Exclude all non-Java files from language statistics
-* -linguist-detectable
+# Exclude build, run and test scripts
+*.bat linguist-vendored=true
+*.sh linguist-vendored=true
 
-# Include Java source files only
-*.java linguist-detectable
+# Include Java source code
+*.java linguist-vendored=false
+*.java linguist-detectable=true
