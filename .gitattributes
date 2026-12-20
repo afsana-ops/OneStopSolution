@@ -1,8 +1,5 @@
-# Exclude Windows batch scripts from language statistics
-*.bat linguist-detectable=false
+# Exclude all non-Java files from language statistics
+* -linguist-detectable
 
-# Exclude Linux and macOS shell scripts
-*.sh linguist-detectable=false
-
-# Include Java source code
-*.java linguist-detectable=true
+# Include Java source files only
+*.java linguist-detectable
